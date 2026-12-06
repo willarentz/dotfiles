@@ -3,7 +3,7 @@
 echo 'Backing up old settings'
 # first create a backup
 FILE=$HOME/dotfile_backup_`date '+%d%m%y-%H:%M'`.tar.gz
-tar zcvpf $FILE $HOME/.vim $HOME/.vimrc $HOME/.tmux.conf $HOME/.tmux.powerline.conf 
+tar --ignore-failed-read -zcvpf $FILE $HOME/.vim $HOME/.vimrc $HOME/.tmux.conf $HOME/.tmux.powerline.conf $HOME/.config/fish $HOME/.config/nvim $HOME/.config/peco $HOME/.config/tmux $HOME/.config/vim || { echo 'Backup failed; aborting'; exit 1; }
 
 echo 'Erasing old settings'
 
