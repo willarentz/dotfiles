@@ -116,7 +116,8 @@ Plug 'mechatroner/rainbow_csv', {'for': ['csv', 'tsv']}
 Plug 'Glench/Vim-Jinja2-Syntax'
 Plug 'jparise/vim-graphql'
 if has('nvim')
-  Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+  " master keeps the nvim-treesitter.configs API used by plugins/nvim-treesitter.rc.vim
+  Plug 'nvim-treesitter/nvim-treesitter', {'branch': 'master', 'do': ':TSUpdate'}
 end
 
 " ==========================================================

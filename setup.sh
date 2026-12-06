@@ -37,6 +37,25 @@ cp -R `pwd`/.config/peco $HOME/.config/peco
 cp -R `pwd`/.config/tmux $HOME/.config/tmux
 cp -R `pwd`/.config/vim $HOME/.config/vim
 
+#  Set up Neovim (see nvim_instructions.txt)
+# coc.nvim needs a recent Node.js; upgrade with `n` if the installed one is older than 18
+NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
+if [ "$NODE_MAJOR" -lt 18 ]; then
+  echo "Node.js $NODE_MAJOR is too old for coc.nvim; installing latest with n"
+  sudo npm install -g n && sudo n latest
+fi
+
+# vim-plug bootstrap (init.vim only fetches it on interactive startup)
+PLUG_VIM=$HOME/.local/share/nvim/site/autoload/plug.vim
+if [ ! -f "$PLUG_VIM" ]; then
+  curl -fLo "$PLUG_VIM" --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+fi
+
+# install and update plugins without opening the editor
+nvim --headless "+PlugUpgrade" "+PlugInstall --sync" "+PlugUpdate --sync" +qa
+echo 'Neovim plugins installed'
+
 #echo 'Installing fisher'
 #curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
 #sleep 1
